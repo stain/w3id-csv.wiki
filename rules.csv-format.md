@@ -34,5 +34,12 @@ src | dest | statuscode |
     | http://example.com/home | 301 |
 | me | http://example.com/about-me.html| 303 |
 | sub/folders/allowed | http://example.com/flat.html | 302 |
-| ^blog/(.*)/ | http://example.com/blog/post/$1/ | 302 |
+| ^blog/(.*)$ | http://example.com/blog/post/$1/ | 307 |
 
+The first entry redirects https://w3id.org/example/ to http://example.com/home using a HTTP status `301 Moved Permamently`
+
+Second row redirects https://w3id.org/example/me to http://example.com/about-me.html, this time using HTTP status `303 See Other`.
+
+Third row redirects https://w3id.org/example/sub/folders/allowed to http://example.com/flat.html using HTTP status `302 Found`. 
+
+The fourth row is a regular expression, so any hits like https://w3id.org/example/blog/hello-world would redirect to http://example.com/blog/post/hello-world/  - here with a `307 Temporary Redirect`
