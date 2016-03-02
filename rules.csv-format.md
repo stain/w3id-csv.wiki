@@ -38,7 +38,7 @@ src | dest | statuscode | mediatype |
 ----| ---- | ---------- | --------- |
     | http://example.com/home | 301 | |
 | me | http://example.com/about-me.html| 303 | text/html |
-| me | http://example.com/about-me.html| 303 | application/ld+json |
+| me | http://example.com/about-me.jsonld| 303 | application/ld+json |
 | sub/folders/allowed | http://example.com/flat.html | 302 | |
 | ^blog/(.*)$ | http://example.com/blog/post/$1/ | 307 | |
 
