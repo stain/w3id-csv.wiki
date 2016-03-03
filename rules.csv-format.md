@@ -22,7 +22,7 @@ The first row MUST be the header row, starting with at least:
     * If `` is listed, without listing `.`, then the folder root 
   * If the path starts with `^` and ends with `$`, then it is interpreted as a [Regular Expression](https://httpd.apache.org/docs/2.4/en/rewrite/intro.html#regex). Groups specified using `(.*)` and similar can be used as `$1` etc. in the `dest` column.
 * The `dest` column contains the absolute URI to redirect to.  If the `path` is specified as a regular expression, groups can be referenced by their positions, e.g. `$1` for the first group.
-* The column `"statuscode"` is optional (per row or per file), the default is `"302"` (Found)
+* The column `"statuscode"` is optional (per row or per file), the default is `"302"` (Found). It should be one of the [3xx redirection codes](https://tools.ietf.org/html/rfc2616#section-10.3) 
 * The column `"mediatype"` is optional (per row or per file), the default is `""` (no content negotitation)
 
 The required and optional columns MUST be in the above order. For consistency, if the optional `mediatype` column is present, then the optional `statuscode` column MUST also be present. All columns must be declared in the header row.
